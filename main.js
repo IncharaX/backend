@@ -1,4 +1,4 @@
-const fs = require("fs")
+// const fs = require("fs")
 // console.log(fs)
 
 // console.log("Starting")
@@ -54,3 +54,15 @@ const fs = require("fs")
 // app.listen(port, () => {
 //   console.log(`Example app listening on port ${port}`)
 // })                                                       video 88
+
+const { createServer } = require('node:http');
+const hostname = '127.0.0.1';
+const port = 3000;
+const server = createServer((req, res) => {
+  res.statusCode = 200;
+  res.setHeader('Content-Type', 'text/plain');
+  res.end('Hello World');
+});
+server.listen(port, hostname, () => {
+  console.log(`Server running at http://${hostname}:${port}/`);
+});
